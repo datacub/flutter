@@ -1,0 +1,13 @@
+# Weekly updates; CI merges them by itself once every check passes (ci.yml, automerge).
+# The package has no dependencies besides Flutter, so only the CI actions are updated.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore
+    groups:
+      actions:
+        patterns: ["*"]

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:datacub/src/scrub.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// The same PII corpus as the web and React Native SDKs (generated there, copied here).
+// The same PII corpus as the web and React Native SDKs (generated in datacub/sdk, copied here; CI checks the copy).
 final _corpus =
     (jsonDecode(File('test/corpus/pii.json').readAsStringSync()) as List)
         .cast<Map<String, dynamic>>();

@@ -1,0 +1,60 @@
+name: Release
+
+# On every push to main:
+# 1. release-please opens a release pull request when a fix: or feat: commit landed (version and
+#    CHANGELOG from the conventional commits) and merges it at once, which tags flutter-vX.Y.Z and
+#    creates the GitHub release.
+# 2. If pub.dev lacks the tagged version, the flutter job starts publish-flutter.yml on the tag.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+      # No waiting on a person: merge the release PRs, then run release-please again to tag and
+      # release. A merge made with GITHUB_TOKEN starts no new run, so this run carries on to publish.
+      - if: steps.rp.outputs.prs_created == 'true'
+        run: for n in $(echo "$PRS" | jq -r '.[].number'); do gh pr merge "$n" --squash --repo "$GITHUB_REPOSITORY"; done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRS: ${{ steps.rp.outputs.prs }}
+      - if: steps.rp.outputs.prs_created == 'true'
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+
+  flutter:
+    needs: release-please
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write # start publish-flutter.yml on the tag
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # includes release PRs merged above
+          persist-credentials: false
+          sparse-checkout: pubspec.yaml
+          sparse-checkout-cone-mode: false
+      - run: |
+          v=$(sed -n 's/^version: //p' pubspec.yaml)
+          if [ "$v" = 0.0.0 ] || curl -fs "https://pub.dev/api/packages/datacub/versions/$v" >/dev/null; then echo "nothing to publish ($v)"; exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/flutter-v$v" >/dev/null || { echo "no tag flutter-v$v yet"; exit 0; }
+          gh workflow run publish-flutter.yml --repo "$GITHUB_REPOSITORY" --ref "flutter-v$v"
+        env:
+          GH_TOKEN: ${{ github.token }}

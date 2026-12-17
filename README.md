@@ -87,4 +87,4 @@ await Datacub.flush();
 - Android needs no setup: the package adds the internet permission release builds need.
 - iOS: the package includes its privacy manifest.
 
-Full guide, with an AI install prompt: [docs.datacub.to/sdk/flutter](https://docs.datacub.to/sdk/flutter). Source: [datacub/sdk](https://github.com/datacub/sdk/tree/main/packages/flutter).
+Full guide, with an AI install prompt: [docs.datacub.to/sdk/flutter](https://docs.datacub.to/sdk/flutter). Source: [datacub/flutter](https://github.com/datacub/flutter).
