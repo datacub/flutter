@@ -4,7 +4,7 @@ Product analytics for Flutter apps on Android and iOS. See which screens people 
 
 - **No dependencies.** Only Flutter itself, so it never clashes with your other packages. Works with Flutter 3.10 and later.
 - **Small and fast.** Events are queued, saved to a private file and sent in small batches. Nothing blocks the UI and no call ever throws.
-- **Private by default.** No advertising IDs or device identifiers, no fingerprinting. Emails, phone numbers, Saudi national and Iqama IDs, card numbers and tokens are removed on the device before anything is sent.
+- **Nothing sensitive leaves the phone.** No advertising IDs or device identifiers, no fingerprinting. Emails, phone numbers, Saudi national and Iqama IDs, card numbers and tokens are removed on the device before anything is sent.
 - **Works offline.** Unsent events survive restarts and go out when the app is back in the foreground.
 
 ## Install
@@ -21,7 +21,7 @@ Then stop the app and run it again. A hot restart does not load the native part.
 import 'package:datacub/datacub.dart';
 
 void main() {
-  Datacub.init('YOUR_PROJECT_ID'); // from datacub: Settings → Integrations
+  Datacub.init('YOUR_PROJECT_ID'); // from datacub: Settings → Connect and AI
   runApp(MyApp());
 }
 ```

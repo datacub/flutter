@@ -36,6 +36,13 @@ jobs:
           PRS: ${{ steps.rp.outputs.prs }}
       - if: steps.rp.outputs.prs_created == 'true'
         uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+      # release-please titles releases "flutter: v1.0.1"; one package per repo, so just "v1.0.1"
+      - name: Release titles
+        run: |
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,name -q '.[] | select(.name | startswith("flutter: ")) | .tagName' |
+            while read -r tag; do gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --title "v${tag#flutter-v}"; done
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   flutter:
     needs: release-please
