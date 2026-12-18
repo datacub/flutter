@@ -1,13 +1,13 @@
 name: Publish Flutter
 
-# Uploads the package to pub.dev for a flutter-v* tag, by pub.dev automated publishing (GitHub
+# Uploads the package to pub.dev for a v* tag, by pub.dev automated publishing (GitHub
 # OIDC, no token). release.yml starts it on the tag with workflow_dispatch, because a tag pushed with
 # GITHUB_TOKEN starts no workflow. pub.dev admin: repository datacub/flutter, tag pattern
-# flutter-v{{version}}, workflow_dispatch allowed, environment pub.dev.
+# v{{version}}, workflow_dispatch allowed, environment pub.dev.
 
 on:
   push:
-    tags: ["flutter-v*"]
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions: {}
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   publish:
-    if: startsWith(github.ref, 'refs/tags/flutter-v')
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: pub.dev
@@ -38,6 +38,6 @@ jobs:
       - name: Publish
         run: |
           v=$(sed -n 's/^version: //p' pubspec.yaml)
-          test "flutter-v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME is not pubspec $v"; exit 1; }
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME is not pubspec $v"; exit 1; }
           if curl -fs "https://pub.dev/api/packages/datacub/versions/$v" >/dev/null; then echo "datacub $v is on pub.dev"; exit 0; fi
           flutter pub publish --force

@@ -70,7 +70,7 @@ final _uuid7 = RegExp(
     r'^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$');
 final _iso = RegExp(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$');
 
-/// The app batch shape the capture service accepts (packages/shared/src/envelope.ts appBatch),
+/// The app batch shape the capture service accepts (the app batch format),
 /// checked key by key: strict objects, no extra keys.
 void checkBatch(Map<String, dynamic> b) {
   expect(

@@ -3,10 +3,8 @@
   "bootstrap-sha": "d60ef84c9483dd241d33888d38986f262920fc36",
   "packages": {
     ".": {
-      "component": "flutter",
       "release-type": "dart",
-      "include-component-in-tag": true,
-      "bump-minor-pre-major": true,
+      "include-component-in-tag": false,
       "extra-files": ["lib/src/version.dart", "ios/datacub.podspec"]
     }
   }

@@ -5,7 +5,7 @@ homepage: https://datacub.to
 repository: https://github.com/datacub/flutter
 issue_tracker: https://github.com/datacub/flutter/issues
 documentation: https://docs.datacub.to/sdk/flutter
-topics: [analytics, product-analytics, tracking, privacy, saudi]
+topics: [analytics, product-analytics, mobile-analytics, arabic, saudi]
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

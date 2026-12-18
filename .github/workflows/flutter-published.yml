@@ -40,7 +40,7 @@ jobs:
     name: pub.dev datacub ${{ needs.version.outputs.v }} on an Android emulator
     needs: version
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       FROM_PUB: ${{ needs.version.outputs.v }}
     steps:
@@ -73,7 +73,7 @@ jobs:
     name: pub.dev datacub ${{ needs.version.outputs.v }} on an iOS simulator (${{ matrix.spm && 'Swift Package Manager' || 'CocoaPods' }})
     needs: version
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:

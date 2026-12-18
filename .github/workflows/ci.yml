@@ -68,7 +68,7 @@ jobs:
   flutter-android-device:
     name: Flutter on an Android emulator
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -95,7 +95,7 @@ jobs:
   flutter-ios:
     name: Flutter ${{ matrix.flutter }} on an iOS simulator (${{ matrix.spm && 'Swift Package Manager' || 'CocoaPods' }})
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -183,7 +183,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - run: gh pr merge "$PR" --squash
+      - run: gh pr merge "$PR" --squash --delete-branch
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.html_url }}

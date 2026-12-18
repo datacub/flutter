@@ -59,7 +59,7 @@ abstract final class Datacub {
       _client.run(
           () => _client.identify(userId, account, email, name, phone, traits));
 
-  /// At logout: a new anonymous ID and session; the user is forgotten on this device.
+  /// At logout: a new pseudonymous ID and session; the user is forgotten on this device.
   static void reset() => _client.run(_client.reset, always: true);
 
   /// Sends what is queued now. Completes when done or when sending failed; never throws.
